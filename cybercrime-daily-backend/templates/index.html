@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Cyber Security Intelligence Hub</h1>
+    <p class="hero-subtitle">Your daily source for cybersecurity news, resources, and insights</p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <i class="fas fa-newspaper"></i>
+        <div class="stat-info">
+          <span class="stat-number">{{ news|length }}</span>
+          <span class="stat-label">News Articles</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-book"></i>
+        <div class="stat-info">
+          <span class="stat-number">{{ books|length }}</span>
+          <span class="stat-label">Books</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-play-circle"></i>
+        <div class="stat-info">
+          <span class="stat-number">{{ videos|length }}</span>
+          <span class="stat-label">Videos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Latest News Section -->
+<section class="content-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <i class="fas fa-newspaper me-2"></i>
+      Latest Cyber Security News
+    </h2>
+    <a href="/news" class="view-all-btn">
+      View All <i class="fas fa-arrow-right ms-1"></i>
+    </a>
+  </div>
+
+  {% if news %}
+  <div class="news-grid">
+    {% for n in news[:6] %}
+    <div class="news-card">
+      <div class="card-header">
+        <div class="source-badge">{{ n.source }}</div>
+        <div class="date-badge">
+          <i class="fas fa-calendar me-1"></i>
+          {{ n.published_at }}
+        </div>
+      </div>
+      
+      <div class="card-content">
+        <h3 class="news-title">{{ n.title }}</h3>
+        <div class="news-summary">
+          {% if n.abstract %}
+            {{ n.abstract|safe }}
+          {% else %}
+            <p class="no-summary">No summary available. Click to read full article.</p>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="card-footer">
+        <a href="{{ n.url }}" class="read-more-btn" target="_blank">
+          Read Full Story
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-newspaper"></i>
+    </div>
+    <h3>No News Available</h3>
+    <p>Check back later for the latest cybersecurity updates.</p>
+    <a href="/news" class="btn btn-primary mt-3">
+      Check News Section
+    </a>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Books Section -->
+<section class="content-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <i class="fas fa-book me-2"></i>
+      Recommended Books
+    </h2>
+    <a href="/books" class="view-all-btn">
+      View All <i class="fas fa-arrow-right ms-1"></i>
+    </a>
+  </div>
+
+  {% if books %}
+  <div class="books-grid">
+    {% for b in books[:4] %}
+    <div class="book-card">
+      <div class="book-icon">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div class="book-content">
+        <h3 class="book-title">{{ b.title }}</h3>
+        <p class="book-author">
+          <i class="fas fa-user me-1"></i>
+          {{ b.author }}
+        </p>
+        <div class="book-description">
+          {% if b.description %}
+            {{ b.description|truncate(120) }}
+          {% else %}
+            Essential reading for cybersecurity professionals and enthusiasts.
+          {% endif %}
+        </div>
+      </div>
+      <div class="book-actions">
+        <a href="{{ b.link }}" class="book-btn" target="_blank">
+          View Details
+          <i class="fas fa-external-link-alt ms-1"></i>
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-book"></i>
+    </div>
+    <h3>No Books Available</h3>
+    <p>We're curating the best cybersecurity books for you.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Videos Section -->
+<section class="content-section">
+  <div class="section-header">
+    <h2 class="section-title">
+      <i class="fas fa-play-circle me-2"></i>
+      Latest Videos
+    </h2>
+    <a href="/videos" class="view-all-btn">
+      View All <i class="fas fa-arrow-right ms-1"></i>
+    </a>
+  </div>
+
+  {% if videos %}
+  <div class="videos-grid">
+    {% for v in videos[:4] %}
+    <div class="video-card">
+      <div class="video-header">
+        <div class="channel-badge">{{ v.channel }}</div>
+        <div class="date-badge">
+          <i class="fas fa-calendar me-1"></i>
+          {{ v.published_at }}
+        </div>
+      </div>
+      
+      <div class="video-content">
+        <div class="video-thumbnail">
+          <i class="fas fa-play-circle play-icon"></i>
+        </div>
+        <h3 class="video-title">{{ v.title }}</h3>
+        <p class="video-description">
+          {% if v.description %}
+            {{ v.description|truncate(100) }}
+          {% else %}
+            Watch this video for valuable cybersecurity insights.
+          {% endif %}
+        </p>
+      </div>
+      
+      <div class="video-actions">
+        <a href="{{ v.url }}" class="watch-btn" target="_blank">
+          <i class="fas fa-play me-1"></i>
+          Watch Video
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-play-circle"></i>
+    </div>
+    <h3>No Videos Available</h3>
+    <p>Check back later for new cybersecurity video content.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Stay Updated with Cybersecurity</h2>
+    <p>Get the latest news, resources, and insights delivered to your inbox.</p>
+    <div class="cta-actions">
+      <a href="/news" class="btn btn-primary btn-lg">
+        <i class="fas fa-newspaper me-2"></i>
+        Browse All News
+      </a>
+      <a href="/articles" class="btn btn-outline-primary btn-lg">
+        <i class="fas fa-file-alt me-2"></i>
+        Read Articles
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

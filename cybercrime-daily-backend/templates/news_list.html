@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+  <div class="header-content">
+    <h1 class="page-title">Latest Cyber Security News</h1>
+    <p class="page-subtitle">Stay updated with the latest threats, breaches, and security advancements</p>
+    <div class="header-stats">
+      <span class="stat-item"><i class="fas fa-newspaper"></i> {{ news_list|length }} Articles</span>
+      <span class="stat-item"><i class="fas fa-clock"></i> Updated Daily</span>
+    </div>
+  </div>
+</div>
+
+<!-- News Grid -->
+<div class="news-grid">
+  {% for n in news_list %}
+  <div class="news-card">
+    <div class="card-header">
+      <div class="source-badge">{{ n.source }}</div>
+      <div class="date-badge">
+        <i class="fas fa-calendar me-1"></i>
+        {{ n.published_at }}
+      </div>
+    </div>
+    
+    <div class="card-content">
+      <h3 class="news-title">{{ n.title }}</h3>
+      <div class="news-summary">
+        {% if n.abstract %}
+          {{ n.abstract|safe }}
+        {% else %}
+          <p class="no-summary">No summary available. Click to read full article.</p>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="card-footer">
+      <a href="{{ n.url }}" class="read-more-btn" target="_blank">
+        Read Full Story
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Empty State -->
+{% if not news_list %}
+<div class="empty-state">
+  <div class="empty-icon">
+    <i class="fas fa-newspaper"></i>
+  </div>
+  <h3>No News Available</h3>
+  <p>Check back later for the latest cybersecurity updates.</p>
+</div>
+{% endif %}
+{% endblock %}

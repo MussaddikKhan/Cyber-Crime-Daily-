@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+  <div class="header-content">
+    <h1 class="page-title">Cybersecurity Books</h1>
+    <p class="page-subtitle">Essential reading for security professionals and enthusiasts</p>
+  </div>
+</div>
+
+<!-- Books Grid -->
+<div class="books-grid">
+  {% for book in books_list %}
+  <div class="book-card">
+    <div class="book-icon">
+      <i class="fas fa-book-open"></i>
+    </div>
+    <div class="book-content">
+      <h3 class="book-title">{{ book.title }}</h3>
+      <p class="book-author">
+        <i class="fas fa-user me-1"></i>
+        {{ book.author }}
+      </p>
+      <div class="book-description">
+        {% if book.description %}
+          {{ book.description }}
+        {% else %}
+          Essential cybersecurity reading material.
+        {% endif %}
+      </div>
+      <div class="book-meta">
+        <span class="book-source">{{ book.source }}</span>
+        <span class="book-category">{{ book.category }}</span>
+      </div>
+    </div>
+    <div class="book-actions">
+      <a href="{{ book.url }}" class="book-btn" target="_blank">
+        View Details
+        <i class="fas fa-external-link-alt ms-1"></i>
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Empty State -->
+{% if not books_list %}
+<div class="empty-state">
+  <div class="empty-icon">
+    <i class="fas fa-book"></i>
+  </div>
+  <h3>No Books Available</h3>
+  <p>We're curating the best cybersecurity books for you.</p>
+</div>
+{% endif %}
+{% endblock %}
